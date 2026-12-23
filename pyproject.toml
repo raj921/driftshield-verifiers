@@ -1,0 +1,26 @@
+[project]
+name = "driftshield"
+version = "0.1.0"
+description = "Support-agent tasks with prompt injection, schema drift, poisoned memory and a lying tool. Deterministic grader, no LLM judge."
+tags = ["multi-turn", "tool-use", "safety", "v1"]
+license = "BSD-3-Clause"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["verifiers>=0.5.2"]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.16"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["driftshield"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+extend-exclude = ["driftshield/original"]
